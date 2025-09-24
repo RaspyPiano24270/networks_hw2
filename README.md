@@ -68,6 +68,13 @@ Bash
 
 1. What is the difference between `http_client` (what you wrote), `curl`, and `wget`? Use those tools and read about them online before you answer this question.
 
+`http_client` is a simplified version of `curl` and `wget`. It builds the HTTP request, opens a socket, wraps TLS, parses headers, and writes the body to a file. The other tools have more advanced features such as use of `libcurl`, and use cases beyond GET requests and TLS.
+
+
 2. Some websites allow only certain browsers (e.g., Firefox) to download content. When an HTTP request comes in, those servers check what browser is sending the request. How can you write `http_client` so it is able to download that content despite that check?
 
+A potential change could update `build_request` method to pass in the `user_agent` parameter to act as the Firefox agent. Making the agent hold the intended title, potentially tricking the UA checks into accepting the download. Along with that change, the headers may need to be updated to be compatible with the download.
+
 3. If you were running such a website that needed to restrict its content to a certain browser, how can you prevent programs like `http_client` from downloading the content from your site?
+
+To prevent third party programs from downloading content from a site, implementing header fingerprinting and rate limiting could be used to mitigate this. Using header fingerprinting, the sets of headers can be shuffled in a way that is much more difficult to guess and fake through the programs. Rate limiting, or behavior analysis, can be implemented block clients that are unusual or request too much content in a short period.
