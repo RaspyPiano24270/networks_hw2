@@ -395,7 +395,7 @@ def fetch_once(url, out_path, verbose=False, insecure=False):
         sock.sendall(req)
 
         # ========== RESPONSE RECEPTION ==========
-        # Read initial response data (should contain at least headers)
+        # Read initial response data 
         first = sock.recv(BUF_SIZE)
         if not first:
             raise IOError("No response received")
@@ -448,7 +448,6 @@ def fetch_once(url, out_path, verbose=False, insecure=False):
 
         # ========== FILE OUTPUT ==========
         # Write the complete response body to the specified file
-        # Using binary mode to preserve exact bytes (important for images, etc.)
         with open(out_path, "wb") as f:
             f.write(body)
     
@@ -459,25 +458,13 @@ def fetch_once(url, out_path, verbose=False, insecure=False):
 # ============================================================================
 
 def main():
-    """
-    Main application entry point that orchestrates the HTTP client operation.
-    
-    This function:
-    1. Parses command line arguments to get user preferences
-    2. Makes the initial HTTP request to the specified URL
-    3. Optionally follows a single redirect if requested and applicable
-    4. Provides feedback to the user about the operation results
-    
+    """    
     The redirect logic handles standard HTTP redirect status codes:
     - 301: Moved Permanently
     - 302: Found (temporary redirect)
     - 303: See Other
     - 307: Temporary Redirect
     - 308: Permanent Redirect
-    
-    Note: This implementation only follows ONE redirect to prevent infinite loops.
-    Production HTTP clients typically implement recursive redirect following with
-    a maximum depth limit (usually 5-10 redirects).
     """
     # ========== INITIALIZATION ==========
     args = parse_args()
